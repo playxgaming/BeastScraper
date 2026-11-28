@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0f12" />
+    <meta
+      name="description"
+      content="BeastScraper by Sarvesh Sehra. A self-hosted Python API for web extraction, price research, academic papers and source-backed research briefings."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>BeastScraper — The web. Structured.</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f76b'/%3E%3Cpath d='M20 14h14q16 0 12 15 10 20-12 21H20zm9 8v9h6q7-5 0-9zm0 17v5h7q8-3 0-8h-7z' fill='%230b0f12'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav wrap">
+      <a class="brand" href="#" aria-label="BeastScraper home"
+        ><span class="mark" aria-hidden="true">b.</span> BeastScraper
+        <span class="version">v0.3.0</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#capabilities">Capabilities</a
+        ><a href="#playground">Playground</a
+        ><a
+          href="https://github.com/playxgaming/BeastScraper"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="dot"></span> SELF-HOSTED WEB INTELLIGENCE
+          </p>
+          <h1>The web.<br /><span>Structured.</span></h1>
+          <p class="intro">
+            Turn scattered pages, products and papers into data you can work
+            with. One Python API. Your infrastructure.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#playground"
+              >Try your API <span aria-hidden="true">↗</span></a
+            ><a
+              class="button secondary"
+              href="https://github.com/playxgaming/BeastScraper#quickstart"
+              >Start locally <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <p class="byline">
+            Built by <strong>Sarvesh Sehra</strong>
+            <span> / </span> Source-available · Personal-use license
+          </p>
+        </div>
+        <div
+          class="pipeline"
+          aria-label="Websites, products and papers flow through BeastScraper into Markdown, JSON and SQLite"
+        >
+          <div class="pipeline-top">
+            <span class="mono">EXTRACTION PIPELINE</span
+            ><span class="tiny-tag">ACTUAL CAPABILITIES</span>
+          </div>
+          <div class="source-row">
+            <span>⌘<small>Websites</small></span
+            ><span>◇<small>Products</small></span
+            ><span>▤<small>Papers</small></span>
+          </div>
+          <div class="connectors" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="engine">
+            <span class="mark">b.</span>
+            <div>
+              <strong>BeastScraper</strong
+              ><small>HTTP first. Browser when needed.</small>
+            </div>
+            <span class="engine-light" aria-hidden="true"></span>
+          </div>
+          <div class="down" aria-hidden="true">↓</div>
+          <div class="output-row">
+            <code>Markdown</code><code>JSON</code><code>SQLite</code>
+          </div>
+          <div class="pipeline-foot">
+            <span>FastAPI + native MCP</span
+            ><span>01 / COLLECT → STRUCTURE</span>
+          </div>
+        </div>
+      </section>
+      <div class="stack-bar">
+        <div class="wrap">
+          <span>BUILT WITH</span><strong>Python 3.11+</strong
+          ><strong>FastAPI</strong><strong>Playwright</strong
+          ><strong>SQLite FTS5</strong><strong>MCPServer</strong>
+        </div>
+      </div>
+      <section id="capabilities" class="section wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / THE TOOLKIT</p>
+            <h2>Less glue code.<br />More useful data.</h2>
+          </div>
+          <p>
+            Focused engines that share a backend.<br />Explore the
+            implementation on GitHub.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span class="feature-num">01 — EXTRACT</span>
+            <h3>Go beyond the HTML.</h3>
+            <p>
+              Tiered curl_cffi / httpx fetching, bounded Playwright contexts,
+              interactive browser actions, and sitemap-assisted BFS crawling.
+            </p>
+            <code>/scrape · /crawl · /sitemap</code>
+          </article>
+          <article>
+            <span class="feature-num">02 — COMPARE</span>
+            <h3>Give prices a history.</h3>
+            <p>
+              Schema.org JSON-LD and OpenGraph product extraction. Compare
+              stores and record SQLite snapshots with on-demand refresh.
+            </p>
+            <code>/products/*</code>
+          </article>
+          <article>
+            <span class="feature-num">03 — DISCOVER</span>
+            <h3>Follow the evidence.</h3>
+            <p>
+              Search five academic sources. Explore citations, turn PDFs into
+              Markdown, and collect chaptered YouTube transcripts.
+            </p>
+            <code>/papers/* · /youtube/*</code>
+          </article>
+          <article>
+            <span class="feature-num">04 — CONNECT</span>
+            <h3>Build a research trail.</h3>
+            <p>
+              Combine web, paper and video sources into a Markdown briefing.
+              Query GitHub, HN, Wikipedia and Open Library; index content in
+              FTS5.
+            </p>
+            <code>/research/deep · /intel/*</code>
+          </article>
+        </div>
+        <p class="honest-note">
+          Built, with boundaries: research is an extractive source briefing
+          without an LLM. Proxies require your own provider. External services
+          can limit or block requests.
+        </p>
+      </section>
+      <section id="playground" class="section playground-section">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / LIVE PLAYGROUND</p>
+              <h2>Your endpoint.<br />Your experiment.</h2>
+            </div>
+            <p>
+              Connect your Render API below.<br />Requests run directly from
+              this browser.
+            </p>
+          </div>
+          <div class="playground">
+            <div class="connection">
+              <div>
+                <label for="base-url">Render public API URL</label
+                ><input
+                  id="base-url"
+                  type="url"
+                  placeholder="https://your-service.onrender.com"
+                  spellcheck="false"
+                  autocomplete="off"
+                  aria-describedby="connection-note"
+                />
+              </div>
+              <div>
+                <label for="api-key"
+                  >X-API-Key <span class="muted">(optional)</span></label
+                ><input
+                  id="api-key"
+                  type="password"
+                  placeholder="Your Render API_KEY"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="key-note"
+                />
+              </div>
+            </div>
+            <p class="connection-note" id="connection-note">
+              Use your service origin without /docs. Only the URL is saved on
+              this device.
+              <span id="key-note"
+                >The key stays in memory until you leave or reload.</span
+              >
+              Use a key only with a server you trust; it also authorizes backend
+              admin operations.
+            </p>
+            <div class="tester-grid">
+              <aside class="endpoint-nav" aria-label="Choose an API endpoint">
+                <p class="mono">ENDPOINTS</p>
+                <button
+                  type="button"
+                  data-endpoint="health"
+                  aria-pressed="true"
+                >
+                  <span class="method get">GET</span>Health
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button
+                  type="button"
+                  data-endpoint="scrape"
+                  aria-pressed="false"
+                >
+                  <span class="method post">POST</span>Scrape
+                </button>
+                <button
+                  type="button"
+                  data-endpoint="products"
+                  aria-pressed="false"
+                >
+                  <span class="method get">GET</span>Price research
+                </button>
+                <button
+                  type="button"
+                  data-endpoint="papers"
+                  aria-pressed="false"
+                >
+                  <span class="method get">GET</span>Paper search
+                </button>
+                <button
+                  type="button"
+                  data-endpoint="research"
+                  aria-pressed="false"
+                >
+                  <span class="method post">POST</span>Deep research
+                </button>
+                <a id="api-docs" class="docs-link" href="#connection-note"
+                  >Connect a URL for API docs ↗</a
+                >
+              </aside>
+              <div class="request-panel">
+                <form id="request-form">
+                  <div class="request-heading">
+                    <code
+                      ><span id="request-method" class="method get">GET</span>
+                      <span id="request-path">/health</span></code
+                    ><span class="mono">REQUEST</span>
+                  </div>
+                  <p id="endpoint-description">
+                    Check service health and available capabilities. No API key
+                    required.
+                  </p>
+                  <label id="payload-label" for="payload"
+                    >Query parameters (JSON object)</label
+                  >
+                  <textarea
+                    id="payload"
+                    rows="8"
+                    spellcheck="false"
+                    aria-describedby="endpoint-description"
+                  >
+{}</textarea
+                  >
+                  <div class="request-actions">
+                    <button id="send" class="button primary" type="submit">
+                      Send request <span aria-hidden="true">→</span></button
+                    ><button
+                      id="cancel"
+                      class="button secondary"
+                      type="button"
+                      hidden
+                    >
+                      Cancel</button
+                    ><button id="copy" class="text-button" type="button">
+                      Copy curl
+                    </button>
+                  </div>
+                  <p class="small-note">
+                    Examples are editable request inputs. Responses appear only
+                    after a real request. Requests time out after 120 seconds; a
+                    free Render service can take time to wake.
+                  </p>
+                </form>
+                <div class="response-heading">
+                  <span class="mono">RESPONSE</span
+                  ><span id="status" role="status" aria-live="polite"
+                    >Waiting for a request</span
+                  >
+                </div>
+                <pre id="response" tabindex="0" aria-label="API response">
+// Connect a service, then send a request.
+// Start with GET /health.</pre
+                >
+                <p
+                  id="feedback"
+                  class="feedback"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap deploy">
+        <div>
+          <p class="eyebrow">03 / MAKE IT YOURS</p>
+          <h2>From localhost<br />to a live API.</h2>
+          <p>
+            Run with Python or Docker. Deploy the included Blueprint on Render
+            and keep this showcase on GitHub Pages.
+          </p>
+          <a
+            class="button secondary"
+            href="https://github.com/playxgaming/BeastScraper/blob/main/docs/DEPLOYMENT.md"
+            >Read the deployment guide ↗</a
+          >
+        </div>
+        <ol class="deploy-steps">
+          <li>
+            <span>01</span>
+            <div>
+              <strong>Run it locally</strong>
+              <p>
+                Install the package and Chromium, then open the built-in Studio.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <strong>Deploy the Blueprint</strong>
+              <p>
+                Connect your repository on Render. It reads render.yaml and
+                generates an API key.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <strong>Connect & explore</strong>
+              <p>
+                Paste your API URL above. For durable SQLite history, use a paid
+                instance with a disk at /app/data.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">b.</span> BeastScraper
+      </div>
+      <p>
+        Copyright (c) 2026 Sarvesh Sehra.<br />Free for local personal use.
+        Copying, competition submissions and commercial SaaS redistribution
+        require written permission.
+        <a href="https://github.com/playxgaming/BeastScraper/blob/main/LICENSE"
+          >Read the full license ↗</a
+        >
+      </p>
+      <a href="https://github.com/playxgaming/BeastScraper">View source ↗</a>
+    </footer>
+  </body>
+</html>

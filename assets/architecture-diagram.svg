@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#263138" stroke-width=".5"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#8ea776" stroke-width="1.3"/></marker>
+    <style>text{font-family:Arial,sans-serif;fill:#eff4f0}.label{font-size:15px;fill:#b6c5ca}.small{font-size:13px;fill:#9badb6}.title{font-size:23px;font-weight:bold;letter-spacing:-.5px}.tag{font-family:Consolas,monospace;font-size:12px;fill:#c8f76b;letter-spacing:2px}.box{fill:#131e24;stroke:#34444a;stroke-width:1.5}.flow{fill:none;stroke:#8ea776;stroke-width:1.7;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1600" height="1000" fill="#0b1014"/><rect width="1600" height="1000" fill="url(#grid)" opacity=".5"/>
+  <text x="65" y="65" class="tag">BEASTSCRAPER / v0.3.0 / ARCHITECTURE</text>
+  <text x="65" y="120" font-size="43" font-weight="bold" letter-spacing="-1.5">One toolkit. Two entry points.</text>
+  <text x="65" y="153" class="label">HTTP clients and local AI tools share engines; REST adds cache, authentication and jobs.</text>
+  <rect x="65" y="195" width="710" height="120" rx="12" class="box"/>
+  <text x="90" y="232" class="tag">HTTP / REST</text><text x="90" y="264" class="title">FastAPI + built-in Studio</text><text x="90" y="292" class="label">GitHub Pages tester → CORS → API key → routes</text>
+  <rect x="825" y="195" width="710" height="120" rx="12" class="box"/>
+  <text x="850" y="232" class="tag">LOCAL / STDIO</text><text x="850" y="264" class="title">Native MCPServer</text><text x="850" y="292" class="label">AI assistant → registered MCP tools → shared engines</text>
+  <path d="M420 315V347H800V380" class="flow"/><path d="M1180 315V347H800" fill="none" stroke="#8ea776" stroke-width="1.7"/>
+  <rect x="65" y="380" width="1470" height="80" rx="12" fill="#1c2b20" stroke="#6d9149"/>
+  <text x="95" y="414" class="title">Shared engines</text><text x="95" y="441" class="label">Async HTTP clients · proxy routing · extraction · optional knowledge indexing</text>
+  <path d="M800 460V490H240V520M800 490H610V520M800 490H990V520M800 490H1360V520" class="flow"/>
+  <rect x="65" y="520" width="340" height="220" rx="12" class="box"/>
+  <text x="88" y="558" class="tag">WEB + SEARCH</text><text x="88" y="595" class="title">Fetch → extract → crawl</text>
+  <text x="88" y="629" class="label">curl_cffi / httpx → Playwright</text><text x="88" y="658" class="label">Bounded contexts · browser actions</text><text x="88" y="687" class="label">Sitemap BFS · Markdown / JSON</text><text x="88" y="716" class="small">SearXNG (optional) / ddgs search</text>
+  <rect x="435" y="520" width="340" height="220" rx="12" class="box"/>
+  <text x="458" y="558" class="tag">PRODUCTS</text><text x="458" y="595" class="title">Research → track prices</text>
+  <text x="458" y="629" class="label">JSON-LD / @graph / AggregateOffer</text><text x="458" y="658" class="label">OpenGraph / microdata fallback</text><text x="458" y="687" class="label">Cross-store results · snapshots</text><text x="458" y="716" class="small">On-demand refresh · target flags</text>
+  <rect x="805" y="520" width="340" height="220" rx="12" class="box"/>
+  <text x="828" y="558" class="tag">PAPERS + YOUTUBE</text><text x="828" y="595" class="title">Discover → read sources</text>
+  <text x="828" y="629" class="label">Five paper providers · citations</text><text x="828" y="658" class="label">PDF → pymupdf4llm → Markdown</text><text x="828" y="687" class="label">Metadata · chaptered transcripts</text><text x="828" y="716" class="small">Comments · channel Atom feeds</text>
+  <rect x="1175" y="520" width="360" height="220" rx="12" class="box"/>
+  <text x="1198" y="558" class="tag">RESEARCH + INTEL</text><text x="1198" y="595" class="title">Collect → assemble briefing</text>
+  <text x="1198" y="629" class="label">Web + papers + video sources</text><text x="1198" y="658" class="label">GitHub · HN · Wikipedia · Books</text><text x="1198" y="687" class="label">Extractive Markdown report</text><text x="1198" y="716" class="small">No LLM dependency</text>
+  <path d="M800 740V798" class="flow"/>
+  <rect x="65" y="800" width="1470" height="113" rx="12" class="box"/>
+  <text x="90" y="837" class="tag">LOCAL STATE / SQLITE</text>
+  <text x="90" y="876" class="label">REST: LRU + SQLite cache</text><text x="480" y="876" class="label">FTS5 knowledge + price history</text><text x="975" y="876" class="label">REST: async jobs + best-effort webhooks</text>
+  <text x="65" y="957" class="small">Sarvesh Sehra · Copyright (c) 2026 · Render hosts REST; MCP runs separately over stdio.</text>
+</svg>

@@ -1,0 +1,55 @@
+name: BeastScraper CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run pytest
+        run: pytest -v
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build deployment image
+        run: docker build -t beast-scraper:ci .
+      - name: Check packaged Studio, MCP import and Chromium
+        run: |
+          docker run --rm --entrypoint python beast-scraper:ci -c 'from pathlib import Path; import beast_scraper; from mcp.server.mcpserver import MCPServer; from playwright.sync_api import sync_playwright; assert (Path(beast_scraper.__file__).parent / "static/index.html").exists(); p = sync_playwright().start(); browser = p.chromium.launch(); page = browser.new_page(); page.set_content("<h1>BeastScraper</h1>"); assert page.title() == ""; assert page.locator("h1").inner_text() == "BeastScraper"; browser.close(); p.stop()'
+      - name: Check dynamic PORT, health and Studio
+        run: |
+          docker run -d --name beast-smoke -p 127.0.0.1:8123:8123 -e PORT=8123 -e API_KEY=ci-only-key beast-scraper:ci
+          curl --fail --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:8123/health
+          curl --fail http://127.0.0.1:8123/ | grep -q 'BeastScraper Studio'
+      - name: Container logs
+        if: always()
+        run: docker logs beast-smoke || true
+      - name: Cleanup
+        if: always()
+        run: docker rm -f beast-smoke || true

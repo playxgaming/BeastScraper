@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230969da'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='34' font-family='system-ui' font-weight='bold'>B</text></svg>">
+  <title>BeastScraper Studio v0.3</title>
+  <style>
+    :root {
+      --bg-light: #f4f6fb;
+      --bg-dark: #0b0f17;
+      --surface-light: #ffffff;
+      --surface-dark: #131924;
+      --surface-2-light: #f9fafc;
+      --surface-2-dark: #1b2333;
+      --border-light: #d5dce6;
+      --border-dark: #283244;
+      --text-light: #18202c;
+      --text-dark: #e6edf7;
+      --muted-light: #596579;
+      --muted-dark: #8e9bb0;
+      --accent-light: #0969da;
+      --accent-dark: #58a6ff;
+      --accent-text-light: #ffffff;
+      --accent-text-dark: #051324;
+      --good-light: #1a7f37;
+      --good-dark: #3fb950;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-2: var(--surface-2-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-text: var(--accent-text-light);
+      --good: var(--good-light);
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-2: var(--surface-2-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-text: var(--accent-text-dark);
+        --good: var(--good-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+        --good: light-dark(var(--good-light), var(--good-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-block-end: 1rem;
+    }
+
+    h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); margin: 0.2rem 0 0; font-size: 0.92rem; }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.92rem; align-items: center; }
+    .nav-links a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { text-decoration: underline; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.25rem; font-weight: 700; margin-block-start: 0.15rem; }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      border-block-end: 1px solid var(--border);
+      margin-block-end: 1rem;
+      gap: 0.15rem;
+    }
+
+    [role="tab"] {
+      position: relative;
+      flex: none;
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      padding: 0.7rem 0.95rem;
+      min-height: 48px;
+      font: inherit;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    [role="tab"][aria-selected="true"] { color: var(--accent); }
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    [role="tab"]:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.3rem;
+      margin-block-end: 0.9rem;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.9rem;
+    }
+
+    label { font-weight: 600; font-size: 0.9rem; }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="search"],
+    select {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.4rem;
+      margin-block-end: 0.9rem;
+    }
+
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+    }
+
+    .check-item label { font-weight: 500; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+
+    button[type="submit"],
+    .secondary-btn {
+      font: inherit;
+      font-weight: 600;
+      min-height: 46px;
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .mini-btn {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: 0.6; cursor: wait; }
+
+    .output-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-block-start: 1.15rem;
+    }
+
+    .status-bar { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+
+    .visual-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-block-start: 0.6rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-block-start: 0.75rem;
+    }
+
+    th, td {
+      text-align: start;
+      padding: 0.55rem 0.65rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { color: var(--muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; }
+    .price-good { color: var(--good); font-weight: 700; }
+
+    .sparkline-wrap {
+      margin-block: 0.85rem;
+      padding: 0.75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    pre {
+      color-scheme: dark;
+      background: #0d1117;
+      color: #e6edf3;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-block-start: 0.6rem;
+      overflow-x: auto;
+      max-height: 540px;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <h1>BeastScraper Studio</h1>
+        <p class="subtitle">Web + Playwright · Price Researcher &amp; History · Deep Research · Intel (GitHub/HN/Wiki/Books) · Papers · YouTube · FTS5 Knowledge Base</p>
+      </div>
+      <nav class="nav-links" aria-label="API resources">
+        <a href="/docs">OpenAPI Docs</a>
+        <a href="/health">Health JSON</a>
+        <a href="/admin/metrics">Metrics</a>
+        <a href="/admin/proxies">Proxies</a>
+      </nav>
+    </header>
+
+    <section class="kpi-grid" aria-label="Live server telemetry">
+      <div class="kpi-card">
+        <div class="kpi-label">API Status</div>
+        <div class="kpi-val" id="kpi-status">...</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cache Hit Rate</div>
+        <div class="kpi-val" id="kpi-cache">...</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Knowledge Docs</div>
+        <div class="kpi-val" id="kpi-kb">...</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tracked Products</div>
+        <div class="kpi-val" id="kpi-prices">...</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Proxies</div>
+        <div class="kpi-val" id="kpi-proxies">...</div>
+      </div>
+    </section>
+
+    <div class="field">
+      <label for="global-api-key">Optional API Key (only needed if <code>API_KEY</code> is set in <code>.env</code>)</label>
+      <input type="text" id="global-api-key" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Leave blank in local mode">
+    </div>
+
+    <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Scraper tools">
+        <button type="button" role="tab" id="tab-web" aria-selected="true">Web Scrape</button>
+        <button type="button" role="tab" id="tab-prices" aria-selected="false">Price Researcher</button>
+        <button type="button" role="tab" id="tab-research" aria-selected="false">Deep Research &amp; Intel</button>
+        <button type="button" role="tab" id="tab-crawl" aria-selected="false">Site Crawl</button>
+        <button type="button" role="tab" id="tab-search" aria-selected="false">Web Search</button>
+        <button type="button" role="tab" id="tab-papers" aria-selected="false">Papers</button>
+        <button type="button" role="tab" id="tab-youtube" aria-selected="false">YouTube</button>
+        <button type="button" role="tab" id="tab-knowledge" aria-selected="false">Knowledge Base</button>
+        <button type="button" role="tab" id="tab-ops" aria-selected="false">Jobs &amp; Metrics</button>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-web" tabindex="0">
+        <div class="panel-card">
+          <form id="form-web">
+            <div class="field">
+              <label for="web-url">Target URL</label>
+              <input type="url" id="web-url" name="url" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="https://example.com">
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="web-format">Output format</label>
+                <select id="web-format" name="format">
+                  <option value="markdown">Markdown</option>
+                  <option value="json">Structured JSON</option>
+                  <option value="text">Plain Text</option>
+                  <option value="html">Raw HTML</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="web-engine">Engine</label>
+                <select id="web-engine" name="engine">
+                  <option value="auto">Auto (HTTP -> Playwright)</option>
+                  <option value="http">HTTP only (curl_cffi)</option>
+                  <option value="playwright">Playwright Browser</option>
+                  <option value="crawl4ai">Crawl4AI (if installed)</option>
+                  <option value="scrapling">Scrapling (if installed)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="web-country">Proxy Country (optional)</label>
+                <input type="text" id="web-country" name="country" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="us, in, gb">
+              </div>
+            </div>
+            <div class="checks">
+              <div class="check-item"><input type="checkbox" id="web-dynamic" name="dynamic"><label for="web-dynamic">Dynamic JS</label></div>
+              <div class="check-item"><input type="checkbox" id="web-block" name="block_resources" checked><label for="web-block">Block images/fonts</label></div>
+              <div class="check-item"><input type="checkbox" id="web-links" name="extract_links"><label for="web-links">Extract links</label></div>
+              <div class="check-item"><input type="checkbox" id="web-index" name="auto_index"><label for="web-index">Save to Knowledge Base</label></div>
+              <div class="check-item"><input type="checkbox" id="web-bypass" name="bypass_cache"><label for="web-bypass">Bypass cache</label></div>
+            </div>
+            <button type="submit">Scrape URL</button>
+          </form>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-prices" hidden>
+        <div class="panel-card">
+          <form id="form-prices">
+            <div class="row">
+              <div class="field">
+                <label for="price-mode">Mode</label>
+                <select id="price-mode" name="mode">
+                  <option value="research">Research &amp; Compare Across Stores (query)</option>
+                  <option value="extract">Extract &amp; Track Product URL</option>
+                  <option value="history">View Product Price History (URL or key)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="price-input">Product Query, Product URL, or Key</label>
+                <input type="text" id="price-input" name="input" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Sony WH-1000XM5 OR https://store.example.com/item">
+              </div>
+              <div class="field">
+                <label for="price-target">Target Price Alert (optional, for Extract)</label>
+                <input type="text" id="price-target" name="target_price" inputmode="decimal" placeholder="299.99">
+              </div>
+            </div>
+            <div class="checks">
+              <div class="check-item"><input type="checkbox" id="price-dynamic" name="dynamic"><label for="price-dynamic">Use Playwright JS rendering</label></div>
+            </div>
+            <div class="btn-row">
+              <button type="submit">Run Price Action</button>
+              <button type="button" class="secondary-btn" id="btn-watchlist">Load Watchlist</button>
+              <button type="button" class="secondary-btn" id="btn-refresh-prices">Refresh All Tracked</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-research" hidden>
+        <div class="panel-card">
+          <form id="form-intel">
+            <div class="row">
+              <div class="field">
+                <label for="intel-mode">Source / Mode</label>
+                <select id="intel-mode" name="mode">
+                  <option value="deep">Deep Research Briefing (Web + Papers + YouTube)</option>
+                  <option value="github">GitHub Repo (owner/repo) or Search</option>
+                  <option value="hn">Hacker News (top/new/best or search)</option>
+                  <option value="wiki">Wikipedia Summary</option>
+                  <option value="books">Open Library Books</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="intel-query">Topic, Repo, or Query</label>
+                <input type="text" id="intel-query" name="q" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="multi-agent RAG systems OR fastapi/fastapi">
+              </div>
+            </div>
+            <button type="submit">Run Research / Intel</button>
+          </form>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-crawl" hidden>
+        <div class="panel-card">
+          <form id="form-crawl">
+            <div class="field">
+              <label for="crawl-url">Seed URL</label>
+              <input type="url" id="crawl-url" name="url" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="https://docs.python.org/3/whatsnew/3.13.html">
+            </div>
+            <div class="row">
+              <div class="field"><label for="crawl-pages">Max pages</label><input type="text" id="crawl-pages" name="max_pages" inputmode="numeric" value="5"></div>
+              <div class="field"><label for="crawl-depth">Max depth</label><input type="text" id="crawl-depth" name="max_depth" inputmode="numeric" value="1"></div>
+            </div>
+            <div class="checks">
+              <div class="check-item"><input type="checkbox" id="crawl-sitemap" name="sitemap_discovery" checked><label for="crawl-sitemap">Sitemap auto-discovery</label></div>
+              <div class="check-item"><input type="checkbox" id="crawl-index" name="auto_index" checked><label for="crawl-index">Auto-index into Knowledge Base</label></div>
+            </div>
+            <button type="submit">Start Crawl</button>
+          </form>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-search" hidden>
+        <div class="panel-card">
+          <search>
+            <form id="form-search">
+              <div class="field">
+                <label for="search-query">Search query</label>
+                <input type="search" id="search-query" name="query" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="open source web scrapers python">
+              </div>
+              <div class="row">
+                <div class="field"><label for="search-results">Result count</label><input type="text" id="search-results" name="results" inputmode="numeric" value="10"></div>
+                <div class="field">
+                  <label for="search-type">Type</label>
+                  <select id="search-type" name="search_type"><option value="web">Web</option><option value="news">News</option></select>
+                </div>
+              </div>
+              <button type="submit">Search Web</button>
+            </form>
+          </search>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-papers" hidden>
+        <div class="panel-card">
+          <form id="form-papers">
+            <div class="row">
+              <div class="field">
+                <label for="papers-mode">Action</label>
+                <select id="papers-mode" name="mode">
+                  <option value="search">Search 5 Sources (OpenAlex, arXiv, S2, Crossref, EPMC)</option>
+                  <option value="parse">Parse PDF to Markdown (arXiv ID / DOI / PDF URL)</option>
+                  <option value="citations">Citation Graph (Cited-By + References)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="papers-query">Query or Paper Identifier</label>
+                <input type="text" id="papers-query" name="q" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="retrieval augmented generation OR 1706.03762">
+              </div>
+            </div>
+            <div class="checks">
+              <div class="check-item"><input type="checkbox" id="papers-index" name="auto_index" checked><label for="papers-index">Auto-index parsed paper into Knowledge Base</label></div>
+            </div>
+            <button type="submit">Run Papers Request</button>
+          </form>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-youtube" hidden>
+        <div class="panel-card">
+          <form id="form-youtube">
+            <div class="row">
+              <div class="field">
+                <label for="yt-mode">Action</label>
+                <select id="yt-mode" name="mode">
+                  <option value="transcript">Get Transcript</option>
+                  <option value="info">Get Video / Playlist Info</option>
+                  <option value="comments">Get Top Comments</option>
+                  <option value="channel">Channel RSS Feed (@handle or UC...)</option>
+                  <option value="search">Search YouTube</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="yt-input">URL, ID, @handle, or Query</label>
+                <input type="text" id="yt-input" name="input" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+              </div>
+              <div class="field">
+                <label for="yt-format">Transcript Format</label>
+                <select id="yt-format" name="format">
+                  <option value="markdown">Markdown</option>
+                  <option value="json">JSON Segments</option>
+                  <option value="text">Plain Text</option>
+                  <option value="srt">SRT Subtitles</option>
+                </select>
+              </div>
+            </div>
+            <div class="checks">
+              <div class="check-item"><input type="checkbox" id="yt-chapters" name="include_chapters" checked><label for="yt-chapters">Group by chapters</label></div>
+              <div class="check-item"><input type="checkbox" id="yt-index" name="auto_index"><label for="yt-index">Save to Knowledge Base</label></div>
+            </div>
+            <button type="submit">Fetch YouTube Data</button>
+          </form>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-knowledge" hidden>
+        <div class="panel-card">
+          <search>
+            <form id="form-knowledge">
+              <div class="row">
+                <div class="field">
+                  <label for="kb-q">Full-Text Search Query (SQLite FTS5 BM25)</label>
+                  <input type="search" id="kb-q" name="q" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="attention transformer OR fastapi">
+                </div>
+                <div class="field">
+                  <label for="kb-type">Source Filter</label>
+                  <select id="kb-type" name="source_type">
+                    <option value="">All Sources</option>
+                    <option value="web">Web</option>
+                    <option value="crawl">Crawl</option>
+                    <option value="paper">Papers</option>
+                    <option value="youtube">YouTube</option>
+                  </select>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit">Search Knowledge Base</button>
+                <button type="button" class="secondary-btn" id="btn-kb-stats">View KB Stats</button>
+              </div>
+            </form>
+          </search>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="tab-ops" hidden>
+        <div class="panel-card">
+          <div class="btn-row">
+            <button type="button" class="secondary-btn" id="btn-metrics">Load Metrics &amp; Cache</button>
+            <button type="button" class="secondary-btn" id="btn-jobs">List Background Jobs</button>
+            <button type="button" class="secondary-btn" id="btn-test-proxies">Test Configured Proxies</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-header">
+      <div class="status-bar" id="status-bar" role="status" aria-live="polite">Ready.</div>
+      <div class="btn-row">
+        <button type="button" class="secondary-btn" id="btn-toggle-view">Toggle Visual / JSON</button>
+        <button type="button" class="secondary-btn" id="btn-copy">Copy Output</button>
+        <button type="button" class="secondary-btn" id="btn-download-md">Download .md / .json</button>
+      </div>
+    </div>
+
+    <div id="visual-output" class="visual-box" hidden></div>
+    <pre id="output">Run any request above to inspect the response.</pre>
+  </main>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    const statusBar = document.getElementById('status-bar');
+    const output = document.getElementById('output');
+    const visualOutput = document.getElementById('visual-output');
+    let lastJson = null;
+    let showVisual = true;
+
+    async function refreshKpis() {
+      try {
+        const res = await fetch('/health');
+        if (!res.ok) return;
+        const h = await res.json();
+        document.getElementById('kpi-status').textContent = h.status === 'ok' ? `OK (${h.version})` : 'ERR';
+        document.getElementById('kpi-cache').textContent = `${Math.round((h.cache?.hit_rate || 0) * 100)}%`;
+        document.getElementById('kpi-kb').textContent = String(h.knowledge?.total_docs ?? 0);
+        document.getElementById('kpi-prices').textContent = String(h.prices?.tracked_products ?? 0);
+        document.getElementById('kpi-proxies').textContent = h.proxies?.template_configured
+          ? `${h.proxies.static_count} + tpl`
+          : String(h.proxies?.static_count ?? 0);
+      } catch {}
+    }
+    refreshKpis();
+
+    function selectTab(targetTab) {
+      tabs.forEach((tab, idx) => {
+        const selected = tab === targetTab;
+        tab.setAttribute('aria-selected', String(selected));
+        panels[idx].hidden = !selected;
+        if (selected) panels[idx].setAttribute('tabindex', '0');
+        else panels[idx].removeAttribute('tabindex');
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        if (next) { selectTab(next); next.focus(); }
+      });
+    });
+
+    function clearEl(el) {
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
+
+    function el(tag, text, cls) {
+      const node = document.createElement(tag);
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      if (cls) node.className = cls;
+      return node;
+    }
+
+    function renderSparkline(snapshots) {
+      const pts = snapshots.filter((s) => typeof s.price === 'number');
+      if (pts.length === 0) return null;
+      const wrap = el('div', null, 'sparkline-wrap');
+      wrap.appendChild(el('div', `Price History (${pts.length} snapshots)`, 'kpi-label'));
+
+      const w = 720, h = 110, pad = 12;
+      const prices = pts.map((p) => p.price);
+      const minP = Math.min(...prices), maxP = Math.max(...prices);
+      const span = maxP - minP || 1;
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.style.width = '100%';
+      svg.style.height = '110px';
+      svg.style.display = 'block';
+
+      const coords = pts.map((p, i) => {
+        const x = pts.length === 1 ? w / 2 : pad + (i / (pts.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((p.price - minP) / span) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+
+      const poly = document.createElementNS(svgNS, 'polyline');
+      poly.setAttribute('fill', 'none');
+      poly.setAttribute('stroke', 'currentColor');
+      poly.setAttribute('stroke-width', '2.5');
+      poly.setAttribute('points', coords.join(' '));
+      svg.style.color = 'var(--accent)';
+      svg.appendChild(poly);
+
+      coords.forEach((pt) => {
+        const [cx, cy] = pt.split(',');
+        const dot = document.createElementNS(svgNS, 'circle');
+        dot.setAttribute('cx', cx);
+        dot.setAttribute('cy', cy);
+        dot.setAttribute('r', '4');
+        dot.setAttribute('fill', 'currentColor');
+        svg.appendChild(dot);
+      });
+
+      wrap.appendChild(svg);
+      return wrap;
+    }
+
+    function renderVisual(data) {
+      clearEl(visualOutput);
+      if (!data || typeof data !== 'object' || !showVisual) {
+        visualOutput.hidden = true;
+        output.hidden = false;
+        return;
+      }
+
+      // 1. Price History View
+      if (Array.isArray(data.snapshots)) {
+        visualOutput.appendChild(el('h3', data.title || data.url));
+        const grid = el('div', null, 'kpi-grid');
+        [
+          ['Current', `${data.currency || ''} ${data.latest_price ?? 'n/a'}`],
+          ['Lowest', `${data.currency || ''} ${data.lowest_price ?? 'n/a'}`],
+          ['Highest', `${data.currency || ''} ${data.highest_price ?? 'n/a'}`],
+          ['Average', `${data.currency || ''} ${data.average_price ?? 'n/a'}`],
+          ['Change %', data.price_change_pct !== null ? `${data.price_change_pct}%` : 'n/a'],
+        ].forEach(([lbl, val]) => {
+          const card = el('div', null, 'kpi-card');
+          card.appendChild(el('div', lbl, 'kpi-label'));
+          card.appendChild(el('div', val, 'kpi-val'));
+          grid.appendChild(card);
+        });
+        visualOutput.appendChild(grid);
+        const spark = renderSparkline(data.snapshots);
+        if (spark) visualOutput.appendChild(spark);
+
+        const tbl = el('table');
+        const thead = el('thead');
+        const hr = el('tr');
+        ['Recorded At', 'Price', 'Availability', 'Seller'].forEach((h) => hr.appendChild(el('th', h)));
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+        const tb = el('tbody');
+        data.snapshots.slice().reverse().forEach((s) => {
+          const tr = el('tr');
+          tr.appendChild(el('td', new Date(s.recorded_at * 1000).toLocaleString()));
+          tr.appendChild(el('td', `${s.currency || ''} ${s.price ?? 'n/a'}`, 'price-good'));
+          tr.appendChild(el('td', s.availability || '-'));
+          tr.appendChild(el('td', s.seller || '-'));
+          tb.appendChild(tr);
+        });
+        tbl.appendChild(tb);
+        visualOutput.appendChild(tbl);
+        visualOutput.hidden = false;
+        output.hidden = true;
+        return;
+      }
+
+      // 2. Price Research Comparison View
+      if (Array.isArray(data.offers) && data.summary) {
+        visualOutput.appendChild(el('h3', `Price Research: ${data.query}`));
+        const grid = el('div', null, 'kpi-grid');
+        [
+          ['Priced Offers', data.summary.priced_offers],
+          ['Lowest Price', data.summary.min_price ?? 'n/a'],
+          ['Average Price', data.summary.avg_price ?? 'n/a'],
+          ['Highest Price', data.summary.max_price ?? 'n/a'],
+        ].forEach(([lbl, val]) => {
+          const card = el('div', null, 'kpi-card');
+          card.appendChild(el('div', lbl, 'kpi-label'));
+          card.appendChild(el('div', val, 'kpi-val'));
+          grid.appendChild(card);
+        });
+        visualOutput.appendChild(grid);
+
+        const tbl = el('table');
+        const thead = el('thead');
+        const hr = el('tr');
+        ['Store', 'Product', 'Price', 'Availability', 'History'].forEach((h) => hr.appendChild(el('th', h)));
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+        const tb = el('tbody');
+        data.offers.forEach((o) => {
+          const tr = el('tr');
+          tr.appendChild(el('td', o.store || '-'));
+          const titleTd = el('td');
+          const a = el('a', o.title || o.search_title || o.url);
+          a.href = o.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          titleTd.appendChild(a);
+          tr.appendChild(titleTd);
+          tr.appendChild(el('td', `${o.currency || ''} ${o.price}`, 'price-good'));
+          tr.appendChild(el('td', o.availability || '-'));
+          const actTd = el('td');
+          const histBtn = el('button', 'History', 'mini-btn');
+          histBtn.type = 'button';
+          histBtn.addEventListener('click', () =>
+            runRequest(histBtn, `/products/history?${new URLSearchParams({ url_or_key: o.product_key })}`)
+          );
+          actTd.appendChild(histBtn);
+          tr.appendChild(actTd);
+          tb.appendChild(tr);
+        });
+        tbl.appendChild(tb);
+        visualOutput.appendChild(tbl);
+        visualOutput.hidden = false;
+        output.hidden = true;
+        return;
+      }
+
+      // 3. Tracked Watchlist View
+      if (Array.isArray(data.products)) {
+        visualOutput.appendChild(el('h3', `Tracked Products (${data.count})`));
+        const tbl = el('table');
+        const thead = el('thead');
+        const hr = el('tr');
+        ['Product', 'Latest', 'Lowest', 'Highest', 'Snapshots', 'Actions'].forEach((h) =>
+          hr.appendChild(el('th', h))
+        );
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+        const tb = el('tbody');
+        data.products.forEach((p) => {
+          const tr = el('tr');
+          tr.appendChild(el('td', p.title || p.url));
+          tr.appendChild(el('td', `${p.currency || ''} ${p.latest_price ?? 'n/a'}`, 'price-good'));
+          tr.appendChild(el('td', `${p.currency || ''} ${p.lowest_price ?? 'n/a'}`));
+          tr.appendChild(el('td', `${p.currency || ''} ${p.highest_price ?? 'n/a'}`));
+          tr.appendChild(el('td', p.snapshot_count));
+          const actTd = el('td');
+          const btn = el('button', 'History', 'mini-btn');
+          btn.type = 'button';
+          btn.addEventListener('click', () =>
+            runRequest(btn, `/products/history?${new URLSearchParams({ url_or_key: p.product_key })}`)
+          );
+          actTd.appendChild(btn);
+          tr.appendChild(actTd);
+          tb.appendChild(tr);
+        });
+        tbl.appendChild(tb);
+        visualOutput.appendChild(tbl);
+        visualOutput.hidden = false;
+        output.hidden = true;
+        return;
+      }
+
+      // 4. Research Papers View
+      if (Array.isArray(data.papers)) {
+        visualOutput.appendChild(el('h3', `Research Papers (${data.count})`));
+        const tbl = el('table');
+        const thead = el('thead');
+        const hr = el('tr');
+        ['Title', 'Year', 'Citations', 'Sources', 'Actions'].forEach((h) => hr.appendChild(el('th', h)));
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+        const tb = el('tbody');
+        data.papers.forEach((p) => {
+          const tr = el('tr');
+          const tdTitle = el('td');
+          if (p.url || p.pdf_url) {
+            const a = el('a', p.title || 'Untitled');
+            a.href = p.pdf_url || p.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            tdTitle.appendChild(a);
+          } else {
+            tdTitle.textContent = p.title || 'Untitled';
+          }
+          tr.appendChild(tdTitle);
+          tr.appendChild(el('td', p.year ?? '-'));
+          tr.appendChild(el('td', p.citations ?? '-'));
+          tr.appendChild(el('td', (p.sources || []).join(', ')));
+          const actTd = el('td');
+          const ident = p.arxiv_id || p.doi || p.pdf_url;
+          if (ident) {
+            const parseBtn = el('button', 'Parse PDF', 'mini-btn');
+            parseBtn.type = 'button';
+            parseBtn.addEventListener('click', () =>
+              runRequest(parseBtn, `/papers/parse?${new URLSearchParams({ identifier: ident, max_pages: '5', auto_index: 'true' })}`)
+            );
+            actTd.appendChild(parseBtn);
+          }
+          if (p.doi || p.arxiv_id || p.openalex_id) {
+            const citBtn = el('button', 'Citations', 'mini-btn');
+            citBtn.type = 'button';
+            citBtn.style.marginInlineStart = '0.35rem';
+            citBtn.addEventListener('click', () =>
+              runRequest(citBtn, `/papers/citations?${new URLSearchParams({ identifier: p.openalex_id || p.doi || p.arxiv_id, limit: '10' })}`)
+            );
+            actTd.appendChild(citBtn);
+          }
+          tr.appendChild(actTd);
+          tb.appendChild(tr);
+        });
+        tbl.appendChild(tb);
+        visualOutput.appendChild(tbl);
+        visualOutput.hidden = false;
+        output.hidden = true;
+        return;
+      }
+
+      // 5. Web Search View
+      if (Array.isArray(data.organic_results)) {
+        visualOutput.appendChild(el('h3', `Search Results: ${data.query} (${data.provider || 'search'})`));
+        const tbl = el('table');
+        const thead = el('thead');
+        const hr = el('tr');
+        ['#', 'Title', 'Snippet', 'Action'].forEach((h) => hr.appendChild(el('th', h)));
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+        const tb = el('tbody');
+        data.organic_results.forEach((r) => {
+          const tr = el('tr');
+          tr.appendChild(el('td', r.position ?? '-'));
+          const tdTitle = el('td');
+          const a = el('a', r.title || r.link);
+          a.href = r.link;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          tdTitle.appendChild(a);
+          tr.appendChild(tdTitle);
+          tr.appendChild(el('td', r.snippet || '-'));
+          const actTd = el('td');
+          const scrapeBtn = el('button', 'Scrape', 'mini-btn');
+          scrapeBtn.type = 'button';
+          scrapeBtn.addEventListener('click', () =>
+            runRequest(scrapeBtn, `/scrape?${new URLSearchParams({ url: r.link, format: 'markdown', auto_index: 'true' })}`)
+          );
+          actTd.appendChild(scrapeBtn);
+          tr.appendChild(actTd);
+          tb.appendChild(tr);
+        });
+        tbl.appendChild(tb);
+        visualOutput.appendChild(tbl);
+        visualOutput.hidden = false;
+        output.hidden = true;
+        return;
+      }
+
+      // 6. Deep Research Briefing View
+      if (typeof data.report_markdown === 'string') {
+        visualOutput.appendChild(el('h3', `Deep Research Briefing: ${data.topic}`));
+        const pre = el('pre', data.report_markdown);
+        visualOutput.appendChild(pre);
+        visualOutput.hidden = false;
+        output.hidden = true;
+        return;
+      }
+
+      // Default: show raw JSON
+      visualOutput.hidden = true;
+      output.hidden = false;
+    }
+
+    async function runRequest(triggerEl, url, options = {}) {
+      if (triggerEl) triggerEl.disabled = true;
+      const apiKey = document.getElementById('global-api-key').value.trim();
+      const headers = new Headers(options.headers || {});
+      if (apiKey) headers.set('X-API-Key', apiKey);
+
+      statusBar.textContent = 'Running request...';
+      const t0 = performance.now();
+      try {
+        const res = await fetch(url, { ...options, headers });
+        const text = await res.text();
+        lastJson = null;
+        let formatted = text;
+        try {
+          lastJson = JSON.parse(text);
+          formatted = JSON.stringify(lastJson, null, 2);
+        } catch {}
+        output.textContent = formatted;
+        renderVisual(lastJson);
+        const ms = Math.round(performance.now() - t0);
+        statusBar.textContent = `HTTP ${res.status} (${ms} ms)`;
+        refreshKpis();
+      } catch (err) {
+        statusBar.textContent = 'Request error.';
+        output.textContent = String(err);
+        visualOutput.hidden = true;
+        output.hidden = false;
+      } finally {
+        if (triggerEl) triggerEl.disabled = false;
+      }
+    }
+
+    document.getElementById('btn-toggle-view').addEventListener('click', () => {
+      showVisual = !showVisual;
+      if (!showVisual) {
+        visualOutput.hidden = true;
+        output.hidden = false;
+      } else {
+        renderVisual(lastJson);
+      }
+    });
+
+    document.getElementById('form-web').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const params = new URLSearchParams({
+        url: fd.get('url'),
+        format: fd.get('format'),
+        engine: fd.get('engine'),
+        dynamic: String(Boolean(fd.get('dynamic'))),
+        block_resources: String(Boolean(fd.get('block_resources'))),
+        extract_links: String(Boolean(fd.get('extract_links'))),
+        auto_index: String(Boolean(fd.get('auto_index'))),
+        bypass_cache: String(Boolean(fd.get('bypass_cache'))),
+      });
+      if (fd.get('country')) params.set('country', fd.get('country'));
+      runRequest(e.target.querySelector('button[type="submit"]'), `/scrape?${params}`);
+    });
+
+    document.getElementById('form-prices').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const mode = fd.get('mode');
+      const input = String(fd.get('input') || '').trim();
+      const targetRaw = String(fd.get('target_price') || '').trim();
+      if (!input) return;
+
+      if (mode === 'history') {
+        runRequest(
+          e.target.querySelector('button[type="submit"]'),
+          `/products/history?${new URLSearchParams({ url_or_key: input })}`
+        );
+      } else if (mode === 'extract') {
+        const body = {
+          url: input,
+          dynamic: Boolean(fd.get('dynamic')),
+          track: true,
+        };
+        if (targetRaw) body.target_price = Number(targetRaw);
+        runRequest(e.target.querySelector('button[type="submit"]'), '/products/extract', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+      } else {
+        runRequest(
+          e.target.querySelector('button[type="submit"]'),
+          `/products/research?${new URLSearchParams({ query: input, scrape_top: '5', track: 'true' })}`
+        );
+      }
+    });
+
+    document.getElementById('btn-watchlist').addEventListener('click', (e) =>
+      runRequest(e.target, '/products/tracked')
+    );
+    document.getElementById('btn-refresh-prices').addEventListener('click', (e) =>
+      runRequest(e.target, '/products/refresh', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ limit: 10 }),
+      })
+    );
+
+    document.getElementById('form-intel').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const mode = fd.get('mode');
+      const q = String(fd.get('q') || '').trim();
+      const btn = e.target.querySelector('button[type="submit"]');
+      if (mode === 'deep') {
+        runRequest(btn, '/research/deep', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic: q }),
+        });
+      } else if (mode === 'github') {
+        runRequest(btn, `/intel/github?${new URLSearchParams({ q })}`);
+      } else if (mode === 'hn') {
+        const params = new URLSearchParams({ mode: 'top' });
+        if (!['top', 'new', 'best', 'ask', 'show'].includes(q.toLowerCase())) params.set('query', q);
+        else params.set('mode', q.toLowerCase());
+        runRequest(btn, `/intel/hackernews?${params}`);
+      } else if (mode === 'wiki') {
+        runRequest(btn, `/intel/wiki?${new URLSearchParams({ topic: q })}`);
+      } else {
+        runRequest(btn, `/intel/books?${new URLSearchParams({ query: q })}`);
+      }
+    });
+
+    document.getElementById('form-crawl').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      runRequest(e.target.querySelector('button[type="submit"]'), '/crawl', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          url: fd.get('url'),
+          max_pages: Number(fd.get('max_pages') || 5),
+          max_depth: Number(fd.get('max_depth') || 1),
+          sitemap_discovery: Boolean(fd.get('sitemap_discovery')),
+          auto_index: Boolean(fd.get('auto_index')),
+        }),
+      });
+    });
+
+    document.getElementById('form-search').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const params = new URLSearchParams({
+        query: fd.get('query'),
+        results: fd.get('results') || '10',
+        search_type: fd.get('search_type') || 'web',
+      });
+      runRequest(e.target.querySelector('button[type="submit"]'), `/search?${params}`);
+    });
+
+    document.getElementById('form-papers').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const mode = fd.get('mode');
+      const q = fd.get('q');
+      let url = '';
+      if (mode === 'parse') {
+        url = `/papers/parse?${new URLSearchParams({
+          identifier: q,
+          max_pages: '5',
+          auto_index: String(Boolean(fd.get('auto_index'))),
+        })}`;
+      } else if (mode === 'citations') {
+        url = `/papers/citations?${new URLSearchParams({ identifier: q, limit: '10' })}`;
+      } else {
+        url = `/papers/search?${new URLSearchParams({ query: q, limit: '10' })}`;
+      }
+      runRequest(e.target.querySelector('button[type="submit"]'), url);
+    });
+
+    document.getElementById('form-youtube').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const mode = fd.get('mode');
+      const input = fd.get('input');
+      let url = '';
+      if (mode === 'info') url = `/youtube/info?${new URLSearchParams({ url: input })}`;
+      else if (mode === 'comments') url = `/youtube/comments?${new URLSearchParams({ url: input })}`;
+      else if (mode === 'channel') url = `/youtube/channel?${new URLSearchParams({ channel: input })}`;
+      else if (mode === 'search') url = `/youtube/search?${new URLSearchParams({ query: input })}`;
+      else {
+        url = `/youtube/transcript?${new URLSearchParams({
+          url: input,
+          format: fd.get('format'),
+          include_chapters: String(Boolean(fd.get('include_chapters'))),
+          auto_index: String(Boolean(fd.get('auto_index'))),
+        })}`;
+      }
+      runRequest(e.target.querySelector('button[type="submit"]'), url);
+    });
+
+    document.getElementById('form-knowledge').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const params = new URLSearchParams({ q: fd.get('q'), limit: '10' });
+      if (fd.get('source_type')) params.set('source_type', fd.get('source_type'));
+      runRequest(e.target.querySelector('button[type="submit"]'), `/knowledge/query?${params}`);
+    });
+
+    document.getElementById('btn-kb-stats').addEventListener('click', (e) => runRequest(e.target, '/knowledge/stats'));
+    document.getElementById('btn-metrics').addEventListener('click', (e) => runRequest(e.target, '/admin/metrics'));
+    document.getElementById('btn-jobs').addEventListener('click', (e) => runRequest(e.target, '/jobs'));
+    document.getElementById('btn-test-proxies').addEventListener('click', (e) =>
+      runRequest(e.target, '/admin/proxies/test', { method: 'POST' })
+    );
+
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(output.textContent || '');
+      statusBar.textContent = 'Copied output to clipboard.';
+    });
+
+    document.getElementById('btn-download-md').addEventListener('click', () => {
+      let text = output.textContent || '';
+      let filename = 'beast-scraper-output.json';
+      if (lastJson && typeof lastJson.report_markdown === 'string') {
+        text = lastJson.report_markdown;
+        filename = 'deep-research.md';
+      } else if (lastJson && typeof lastJson.markdown === 'string') {
+        text = lastJson.markdown;
+        filename = 'paper.md';
+      } else if (lastJson && typeof lastJson.content === 'string') {
+        text = lastJson.content;
+        filename = 'scraped.md';
+      } else if (lastJson && typeof lastJson.formatted === 'string') {
+        text = lastJson.formatted;
+        filename = 'transcript.md';
+      } else if (lastJson && Array.isArray(lastJson.pages)) {
+        text = lastJson.pages
+          .filter((p) => p.content)
+          .map((p) => `# ${p.title || p.url}\nSource: ${p.url}\n\n${p.content}\n`)
+          .join('\n---\n\n');
+        filename = 'crawl-bundle.md';
+      }
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+</body>
+</html>

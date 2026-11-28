@@ -1,0 +1,37 @@
+BeastScraper Source-Available Personal Use License
+Copyright (c) 2026 Sarvesh Sehra. All Rights Reserved.
+
+Permission is hereby granted, free of charge, to any individual to download,
+install, and run a local copy of this Software and associated documentation
+files (the "Software") strictly for personal, non-commercial, self-hosted use,
+subject to ALL of the following conditions:
+
+1. ATTRIBUTION & COPYRIGHT:
+   The above copyright notice ("Copyright (c) 2026 Sarvesh Sehra") and this
+   permission notice must remain intact in all copies or substantial portions
+   of the Software.
+
+2. NO HACKATHON, COMPETITION, OR SUBMISSION USE:
+   You may NOT copy, fork, repackage, claim authorship of, or submit this
+   Software (in whole or in part) in any hackathon, coding competition,
+   bounty, coursework, or project evaluation without prior written permission
+   from Sarvesh Sehra.
+
+3. NO COMMERCIAL REDISTRIBUTION OR HOSTED SAAS:
+   You may NOT sell, sublicense, commercially redistribute, or host this
+   Software as a paid or public multi-tenant API/SaaS service without prior
+   written permission from Sarvesh Sehra.
+
+4. NO DERIVATIVE RE-LICENSING:
+   You may modify the Software for your own private local use, but you may NOT
+   publicly redistribute modified versions or re-license them under any other
+   open-source or proprietary license without prior written permission from
+   Sarvesh Sehra.
+
+5. DISCLAIMER OF WARRANTY:
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+   SARVESH SEHRA BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.

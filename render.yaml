@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: beast-scraper-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Free instances have an ephemeral filesystem; see docs/DEPLOYMENT.md.
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: API_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: PLAYWRIGHT_HEADLESS
+        value: "true"
+      - key: MAX_BROWSER_CONTEXTS
+        value: "1"
+      - key: ALLOW_PRIVATE_URLS
+        value: "false"
+      - key: CACHE_TTL_SECONDS
+        value: "3600"
+      - key: RATE_LIMIT_PER_DOMAIN_RPM
+        value: "30"

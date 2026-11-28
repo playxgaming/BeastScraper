@@ -45,8 +45,9 @@ jobs:
       - name: Check dynamic PORT, health and Studio
         run: |
           docker run -d --name beast-smoke -p 127.0.0.1:8123:8123 -e PORT=8123 -e API_KEY=ci-only-key beast-scraper:ci
-          curl --fail --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:8123/health
-          curl --fail http://127.0.0.1:8123/ | grep -q 'BeastScraper Studio'
+          curl --fail --retry 15 --retry-delay 2 --retry-all-errors http://127.0.0.1:8123/health
+          curl --fail http://127.0.0.1:8123/ --output /tmp/beast-studio.html
+          grep -q 'BeastScraper Studio' /tmp/beast-studio.html
       - name: Container logs
         if: always()
         run: docker logs beast-smoke || true

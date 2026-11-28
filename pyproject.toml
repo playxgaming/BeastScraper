@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69.0", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "beast-scraper"
 version = "0.3.0"
 description = "Self-hosted scraping & intelligence API: pooled curl_cffi + Playwright + Trafilatura, sitemap crawling, Product Price Researcher & SQLite Price History, Deep Research + GitHub/HN/Wiki/Books, 5-source Research Papers + Citation Graphs + PyMuPDF4LLM, YouTube, SQLite FTS5 Knowledge Base, Background Jobs, Proxy Rotation, and MCP Server."
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "LicenseRef-Sarvesh-Sehra-Personal-Use"
+license-files = ["LICENSE"]
 authors = [{ name = "Sarvesh Sehra" }]
 requires-python = ">=3.11"
 dependencies = [

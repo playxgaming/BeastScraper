@@ -7,11 +7,11 @@
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](beast_scraper/main.py)
 [![Playwright](https://img.shields.io/badge/Playwright-Chromium-2EAD33)](beast_scraper/engines/web_engine.py)
-[![Render Deploy](https://img.shields.io/badge/Render-Deploy-46E3B7?logo=render&logoColor=black)](https://render.com/deploy?repo=https://github.com/playxgaming/BeastScraper)
-[![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/playxgaming/BeastScraper/ci.yml?branch=main&label=CI&logo=githubactions)](https://github.com/playxgaming/BeastScraper/actions/workflows/ci.yml)
+[![Render Deploy](https://img.shields.io/badge/Render-Deploy-46E3B7?logo=render&logoColor=black)](https://render.com/deploy?repo=https://github.com/AEGIS-LABz/BeastScraper)
+[![GitHub Actions CI](https://img.shields.io/github/actions/workflow/status/AEGIS-LABz/BeastScraper/ci.yml?branch=main&label=CI&logo=githubactions)](https://github.com/AEGIS-LABz/BeastScraper/actions/workflows/ci.yml)
 [![License: Sarvesh Sehra](https://img.shields.io/badge/License-Sarvesh%20Sehra-C8F76B)](LICENSE)
 
-[**Showcase & API playground ↗**](https://playxgaming.github.io/BeastScraper/) · [API reference](docs/API_REFERENCE.md) · [Publish & deploy guide](docs/DEPLOYMENT.md) · [License](LICENSE)
+[**Showcase & API playground ↗**](https://aegis-labz.github.io/BeastScraper/) · [API reference](docs/API_REFERENCE.md) · [Publish & deploy guide](docs/DEPLOYMENT.md) · [License](LICENSE)
 
 > **Source-available, personal-use licensed.** Free for local personal, non-commercial use under [LICENSE](LICENSE). Copyright (c) 2026 Sarvesh Sehra. This project is not licensed as unrestricted open source.
 
@@ -198,12 +198,12 @@ The existing Studio groups scraping, price research, deep research/intel, crawli
 
 ## Deploy to Render
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/playxgaming/BeastScraper)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AEGIS-LABz/BeastScraper)
 
-1. Open [Render Dashboard](https://dashboard.render.com/), select **New → Blueprint**, and connect `playxgaming/BeastScraper` on `main`.
+1. Open [Render Dashboard](https://dashboard.render.com/), select **New → Blueprint**, and connect `AEGIS-LABz/BeastScraper` on `main`.
 2. Use repository-root **`render.yaml`**. It builds the root Dockerfile, binds `0.0.0.0` with Render's dynamic `$PORT`, checks `/health`, and generates `API_KEY`.
-3. After deployment, copy the service's actual **Public URL**. Test `/health`, then enter that URL and your key in the [Pages playground](https://playxgaming.github.io/BeastScraper/).
-4. Set `CORS_ORIGINS=https://playxgaming.github.io` to restrict browser access to the showcase origin. Origins have no repository path. CORS does not replace authentication.
+3. After deployment, copy the service's actual **Public URL**. Test `/health`, then enter that URL and your key in the [Pages playground](https://aegis-labz.github.io/BeastScraper/).
+4. Set `CORS_ORIGINS=https://aegis-labz.github.io` to restrict browser access to the showcase origin. Origins have no repository path. CORS does not replace authentication.
 
 The default Blueprint uses a free instance with **ephemeral SQLite storage**. Data can disappear on restarts, redeploys or spin-down; free instances cannot attach disks. For durable knowledge, jobs, history and cache, select a paid instance and mount a disk at **`/app/data`**, keeping one API instance. Browser/PDF workloads may need more memory than a free service provides. See [Render free-instance limits](https://render.com/docs/free), [persistent disks](https://render.com/docs/disks), and the exact [publish steps](docs/DEPLOYMENT.md), including a disk-enabled YAML example.
 
